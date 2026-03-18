@@ -1,6 +1,5 @@
 package com.example.customerservice.controller;
 
-import com.example.customerservice.dto.HealthResponse;
 import com.example.customerservice.dto.UpdateCustomerRequest;
 import com.example.customerservice.model.Customer;
 import com.example.customerservice.service.CustomerService;
@@ -15,26 +14,20 @@ public class CustomerController {
 
     private final CustomerService customerService;
 
-    // ── GET /api/health ───────────────────────────────────────────────────────
-    @GetMapping("/api/health")
-    public ResponseEntity<HealthResponse> health() {
-        return ResponseEntity.ok(new HealthResponse("healthy"));
-    }
-
-    // ── GET /api/customers/{id} ───────────────────────────────────────────────
+    // ── GET /api/customers/{id} ───────────────────────────────────────────────────────────────────────────
     @GetMapping("/api/customers/{id}")
     public ResponseEntity<Customer> getCustomer(@PathVariable Long id) {
         return ResponseEntity.ok(customerService.getCustomer(id));
     }
 
-    // ── POST /api/customers ───────────────────────────────────────────────────
+    // ── POST /api/customers ───────────────────────────────────────────────────────────────────────────────
     @PostMapping("/api/customers")
     public ResponseEntity<Customer> createCustomer(
             @Valid @RequestBody com.example.customerservice.dto.CreateCustomerRequest request) {
         return ResponseEntity.status(201).body(customerService.createCustomer(request));
     }
 
-    // ── PUT /api/customers/{id} ───────────────────────────────────────────────
+    // ── PUT /api/customers/{id} ───────────────────────────────────────────────────────────────────────────
     @PutMapping("/api/customers/{id}")
     public ResponseEntity<Customer> updateCustomer(
             @PathVariable Long id,
