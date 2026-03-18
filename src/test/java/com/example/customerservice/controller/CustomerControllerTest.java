@@ -34,15 +34,15 @@ class CustomerControllerTest {
     @MockBean
     private CustomerService customerService;
 
-    // ── GET /api/hello ──────────────────────────────────────────────────────────
+    // ── GET /api/health ───────────────────────────────────────────────────────
     @Test
-    void hello_returnsOkAndGreetingMessage() throws Exception {
-        mockMvc.perform(get("/api/hello"))
+    void health_returnsOkWithHealthyMessage() throws Exception {
+        mockMvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.message").value("Hello from Customer Service"));
+                .andExpect(jsonPath("$.message").value("healthy"));
     }
 
-    // ── GET /api/customers/{id} ─────────────────────────────────────────────────
+    // ── GET /api/customers/{id} ───────────────────────────────────────────────
     @Test
     void getCustomer_returnsOkAndCustomer() throws Exception {
         Customer customer = new Customer();
@@ -66,7 +66,7 @@ class CustomerControllerTest {
                 .andExpect(status().isNotFound());
     }
 
-    // ── POST /api/customers ─────────────────────────────────────────────────────
+    // ── POST /api/customers ───────────────────────────────────────────────────
     @Test
     void createCustomer_returnsCreatedAndCustomer() throws Exception {
         CreateCustomerRequest req = new CreateCustomerRequest("SYS", "C1", "Jane Doe", "jane@example.com");
@@ -101,7 +101,7 @@ class CustomerControllerTest {
                 .andExpect(status().isConflict());
     }
 
-    // ── PUT /api/customers/{id} – happy path ────────────────────────────────────
+    // ── PUT /api/customers/{id} – happy path ──────────────────────────────────
     @Test
     void updateCustomer_returnsOkAndUpdatedCustomer() throws Exception {
         UpdateCustomerRequest req = new UpdateCustomerRequest();
@@ -125,7 +125,7 @@ class CustomerControllerTest {
                 .andExpect(jsonPath("$.email").value("jane@example.com"));
     }
 
-    // ── PUT /api/customers/{id} – customer not found ────────────────────────────
+    // ── PUT /api/customers/{id} – customer not found ──────────────────────────
     @Test
     void updateCustomer_notFound_returns404() throws Exception {
         UpdateCustomerRequest req = new UpdateCustomerRequest();
@@ -141,7 +141,7 @@ class CustomerControllerTest {
                 .andExpect(status().isNotFound());
     }
 
-    // ── PUT /api/customers/{id} – blank fullName fails validation ───────────────
+    // ── PUT /api/customers/{id} – blank fullName fails validation ─────────────
     @Test
     void updateCustomer_blankFullName_returns400() throws Exception {
         UpdateCustomerRequest req = new UpdateCustomerRequest();
@@ -154,7 +154,7 @@ class CustomerControllerTest {
                 .andExpect(status().isBadRequest());
     }
 
-    // ── PUT /api/customers/{id} – invalid email fails validation ────────────────
+    // ── PUT /api/customers/{id} – invalid email fails validation ──────────────
     @Test
     void updateCustomer_invalidEmail_returns400() throws Exception {
         UpdateCustomerRequest req = new UpdateCustomerRequest();

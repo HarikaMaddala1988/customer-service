@@ -1,6 +1,6 @@
 package com.example.customerservice.controller;
 
-import com.example.customerservice.dto.EchoResponse;
+import com.example.customerservice.dto.HealthResponse;
 import com.example.customerservice.dto.UpdateCustomerRequest;
 import com.example.customerservice.model.Customer;
 import com.example.customerservice.service.CustomerService;
@@ -15,10 +15,10 @@ public class CustomerController {
 
     private final CustomerService customerService;
 
-    // ── GET /api/hello ────────────────────────────────────────────────────────
-    @GetMapping("/api/hello")
-    public ResponseEntity<EchoResponse> hello() {
-        return ResponseEntity.ok(new EchoResponse("Hello from Customer Service"));
+    // ── GET /api/health ───────────────────────────────────────────────────────
+    @GetMapping("/api/health")
+    public ResponseEntity<HealthResponse> health() {
+        return ResponseEntity.ok(new HealthResponse("healthy"));
     }
 
     // ── GET /api/customers/{id} ───────────────────────────────────────────────
